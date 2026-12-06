@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { site } from "@/site.config";
-import { formatDate, getPosts, inline } from "@/lib/posts";
+import { formatDate, getPosts, inline, withBase } from "@/lib/posts";
 import Title from "@/components/Title";
 
 export default function About() {
@@ -21,7 +21,7 @@ export default function About() {
       <p className="intro" dangerouslySetInnerHTML={{ __html: inline(site.intro) }} />
       <p dangerouslySetInnerHTML={{ __html: inline(site.story) }} />
       <div className="cta no-print">
-        <a className="stamp" href={site.resumePdf} download>↓ Download résumé (PDF)</a>
+        <a className="stamp" href={withBase(site.resumePdf)} download>↓ Download résumé (PDF)</a>
         <a className="stamp" href={hello}>✉ Say hello</a>
       </div>
 

@@ -8,8 +8,9 @@ export const site = {
   name: "Sreeraj R",
   role: "Software Engineer",
   location: "Kerala, India",
-  // Change to your real domain before deploying (used for the sitemap and link previews).
-  url: "https://sreeraj.example.com",
+  // Where the site is published (used for the sitemap and link previews).
+  // If you move to your own domain, change this and remove BASE_PATH from .github/workflows/deploy.yml.
+  url: "https://sreeraj0801.github.io/personal_portfolio",
   description:
     "Sreeraj R, software engineer in Kerala, India. Posts on building web interfaces, Node.js services and AI data pipelines.",
 

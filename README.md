@@ -43,14 +43,10 @@ Before going live, set `url` in `site.config.ts` to your real domain.
 
 There is no separate résumé page. The About page prints as a clean one-page résumé (navigation, buttons and blog links are hidden in print), and `npm run resume` saves that as `public/resume.pdf` for the download button. To use your own PDF instead, put it at `public/resume.pdf`.
 
-## Deploy
+## Deploy (GitHub Pages)
 
-Push to GitHub and import the repo on Vercel or Netlify (build command `npm run build`, output folder `out`). Or upload the `out/` folder to any static host.
+The site is live at **https://sreeraj0801.github.io/personal_portfolio/**.
 
-## Marks and notes (in posts and in site.config.ts)
+Every push to `main` rebuilds and publishes it automatically (`.github/workflows/deploy.yml`). Watch a deploy under the repository's **Actions** tab; it takes about a minute.
 
-| You write | You get |
-|---|---|
-| `==important==` | yellow highlighter |
-| `!!careful!!` | red pen underline |
-| `> [!NOTE]` then `> text` on the next line | a note card held by a paper clip (`[!TIP]` works too) |
+Because the site lives in the `/personal_portfolio/` sub-folder, links to your own files in posts should start with `/` (for example `/images/photo.jpg`); the base path is added for you.

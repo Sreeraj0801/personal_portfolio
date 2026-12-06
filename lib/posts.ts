@@ -4,6 +4,9 @@ import matter from "gray-matter";
 import { Marked, type TokenizerAndRendererExtension } from "marked";
 import { paperClipSvg } from "@/components/Title";
 
+/** Prefix a site path like "/resume.pdf" with the base path (e.g. /personal_portfolio on GitHub Pages). */
+export const withBase = (p: string) => (p.startsWith("/") && !p.startsWith("//") ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + p : p);
+
 const POSTS_DIR = path.join(process.cwd(), "content", "posts");
 
 export type Post = {
@@ -80,7 +83,8 @@ export function getPosts(): Post[] {
         title: String(data.title),
         date: toISO(data.date),
         summary: String(data.summary ?? ""),
-        html: noteCards(md.parse(content) as string),
+        // links and images written as /something get the base path too
+        html: noteCards(md.parse(content) as string).replace(/(href|src)="(\/(?!\/)[^"]*)"/g, (_, a, p) => `${a}="${withBase(p)}"`),
         minutes: Math.max(1, Math.round(words / 220)),
       } satisfies Post;
     })
