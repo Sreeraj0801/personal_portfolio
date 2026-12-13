@@ -43,20 +43,6 @@ export default function About() {
         ))}
       </section>
 
-      {latest.length > 0 && (
-        <section className="sec no-print">
-          <h2 className="squiggle">Latest posts</h2>
-          {latest.map((n) => (
-            <div className="item" key={n.slug}>
-              <div className="meta">{formatDate(n.date)}</div>
-              <h3><Link href={`/blog/${n.slug}/`}>{n.title}</Link></h3>
-              {n.summary && <p style={{ margin: 0 }}>{n.summary}</p>}
-            </div>
-          ))}
-          <Link className="small" href="/blog/">All posts →</Link>
-        </section>
-      )}
-
       <section className="sec">
         <h2 className="squiggle">Skills</h2>
         <dl className="skills">
@@ -79,6 +65,20 @@ export default function About() {
         ))}
       </section>
 
+
+      {latest.length > 0 && (
+        <section className="sec no-print">
+          <h2 className="squiggle">Latest posts</h2>
+          {latest.map((n) => (
+            <div className="item" key={n.slug}>
+              <div className="meta">{formatDate(n.date)}</div>
+              <h3><Link href={`/blog/${n.slug}/`}>{n.title}</Link></h3>
+              {n.summary && <p style={{ margin: 0 }}>{n.summary}</p>}
+            </div>
+          ))}
+          <Link className="small" href="/blog/">All posts →</Link>
+        </section>
+      )}
     </>
   );
 }

@@ -91,6 +91,9 @@ h2.squiggle::after, .prose h2::after {
   -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.6C18 1.4 36 4.6 55 2.6S88 3.2 99 1.6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 3.6C18 1.4 36 4.6 55 2.6S88 3.2 99 1.6' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 0 / 100% 100%;
 }
+/* Section headings start with a #, like notes in Markdown */
+h2.squiggle::before, .prose h2::before { content: "# "; }
+@media print { h2.squiggle::before { content: none; } }
 h3 { font-size: 17px; line-height: var(--u); font-weight: 600; margin: 0; }
 p { margin: 0 0 var(--u); }
 .intro { max-width: 46ch; color: var(--muted); }
@@ -132,6 +135,18 @@ mark.circle {
 :root[data-theme="blueprint"] mark.circle {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M58 4C30 1 4 8 3 20s24 18 50 17 45-6 44-18S72 3 40 5' fill='none' stroke='%238fb8ff' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
+/* On About, a circled result gets a little red pen star scribbled beside it */
+.item mark.circle { position: relative; margin-right: 1.2em; }
+.item mark.circle::after {
+  content: "";
+  position: absolute;
+  right: -1.5em;
+  top: -0.15em;
+  width: 1em;
+  height: 1em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.5l2.6 6.4 6.9.4-5.3 4.4 1.8 6.7L12 16.6l-6 3.8 1.8-6.7L2.5 9.3l6.9-.4z' fill='none' stroke='%23d1342f' stroke-width='1.6' stroke-linejoin='round' transform='rotate(-8 12 12)'/%3E%3C/svg%3E") no-repeat center / contain;
+}
+@media print { .item mark.circle::after { display: none; } }
 /* Author pencil: ::text:: — a wavy underline in pen blue */
 mark.wavy {
   color: inherit;
