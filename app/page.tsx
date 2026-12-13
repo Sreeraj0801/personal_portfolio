@@ -14,16 +14,23 @@ export default function About() {
       <div className="print-only">
         <h1>{site.name}</h1>
         <p className="meta">
-          {site.role} · {site.location} · {site.email}
+          {site.role} · {site.location} · {site.email}{site.phone && ` · ${site.phone}`}
           {site.links.map((l) => <span key={l.href}> · {l.href.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}</span>)}
         </p>
       </div>
       <p className="intro" dangerouslySetInnerHTML={{ __html: inline(site.intro) }} />
-      <p dangerouslySetInnerHTML={{ __html: inline(site.story) }} />
       <div className="cta no-print">
         <a className="stamp" href={withBase(site.resumePdf)} download>↓ Download résumé (PDF)</a>
         <a className="stamp" href={hello}>✉ Say hello</a>
       </div>
+      {/* Contact links sit at the top so nobody has to scroll for them */}
+      <p className="contact no-print">
+        {site.links.map((l) => (
+          <span key={l.href}><a href={l.href} rel="me noopener" target="_blank">{l.label}</a> · </span>
+        ))}
+        <a href={`mailto:${site.email}`}>Email</a>
+        {site.phone && <> · <a href={`tel:${site.phone.replace(/[^+\d]/g, "")}`}>Phone</a></>}
+      </p>
 
       <section className="sec">
         <h2 className="squiggle">Experience</h2>
@@ -31,11 +38,10 @@ export default function About() {
           <div className="item" key={x.title + x.org}>
             <h3>{x.title}, {x.org}</h3>
             <div className="meta">{x.when}</div>
-            <ul>{x.points.map((p) => <li key={p}>{p}</li>)}</ul>
+            <ul>{x.points.map((p) => <li key={p} dangerouslySetInnerHTML={{ __html: inline(p) }} />)}</ul>
           </div>
         ))}
       </section>
-
 
       {latest.length > 0 && (
         <section className="sec no-print">
@@ -73,15 +79,6 @@ export default function About() {
         ))}
       </section>
 
-      <section className="sec no-print">
-        <h2 className="squiggle">Elsewhere</h2>
-        <p>
-          {site.links.map((l) => (
-            <span key={l.href}><a href={l.href} rel="me noopener" target="_blank">{l.label}</a> · </span>
-          ))}
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
-      </section>
     </>
   );
 }

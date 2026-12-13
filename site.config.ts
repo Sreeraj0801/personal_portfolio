@@ -15,6 +15,8 @@ export const site = {
     "Sreeraj R, software engineer in Kerala, India. Posts on building web interfaces, Node.js services and AI data pipelines.",
 
   email: "0801.sreeraj.r@gmail.com",
+  // Linked as "Phone" at the top of About, printed in full on the résumé. Leave "" to hide it.
+  phone: "+91 89213 63308",
   links: [
     { label: "GitHub", href: "https://github.com/Sreeraj0801/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sreeraj-r-255b97241" },
@@ -33,9 +35,7 @@ export const site = {
 
   // ==double equals== = yellow marker, !!double bangs!! = red pen. Same as in posts.
   intro:
-    "I’m Sreeraj, a software engineer in Kerala, India. I build ==web interfaces and the services behind them==, and I write down what I learn along the way.",
-  story:
-    "Three years ago I started my career at Zero Pixels as a UI developer. Since then I’ve moved from building interfaces on my own to working in a team, and then to ==building an AI data pipeline as its only developer==.",
+    "I’m Sreeraj, a software engineer in Kerala, India with 3+ years of experience, who loves tracking down the real issue behind a problem and designing the solution around it.",
 
   experience: [
     {
@@ -43,9 +43,8 @@ export const site = {
       org: "Zero Pixels",
       when: "2023 to present",
       points: [
-        "Built web and user interfaces with React and Next.js for almost all of the company’s products.",
-        "Delivered projects as the sole developer, from development through deployment and handover. They are still running.",
-        "Joined a team in year two, took part in design discussions and worked on Node.js and Express.js services.",
+        "Built web and user interfaces with React and Next.js.",
+        "Built an LLM-based data cleansing project that raised data suggestion accuracy from 30% to 70%.",
       ],
     },
   ],

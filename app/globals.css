@@ -187,6 +187,7 @@ mark.wavy {
 .skills { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0 16px; margin: 0; }
 .skills dt { font-weight: 600; }
 .skills dd { margin: 0; }
+.contact { color: var(--muted); }
 .cta { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: var(--u); font-size: 15px; }
 .stamp {
   display: inline-flex; align-items: center; gap: 8px; color: var(--ink); text-decoration: none;
