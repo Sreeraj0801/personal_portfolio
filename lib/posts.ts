@@ -2,7 +2,6 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { Marked, type TokenizerAndRendererExtension } from "marked";
-import { paperClipSvg } from "@/components/Title";
 
 /** Prefix a site path like "/resume.pdf" with the base path (e.g. /personal_portfolio on GitHub Pages). */
 export const withBase = (p: string) => (p.startsWith("/") && !p.startsWith("//") ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + p : p);
@@ -21,14 +20,18 @@ export type Post = {
 // Author marks, written in Markdown:
 //   ==text==  → yellow highlighter     <mark class="ink">
 //   !!text!!  → red pen underline      <mark class="pen">
-function markSyntax(name: string, delim: string, className: string): TokenizerAndRendererExtension {
-  const d = delim.replace(/[!=]/g, "\\$&");
-  const re = new RegExp(`^${d}(?=\\S)([\\s\\S]*?\\S)${d}`);
+//   ((text))  → circled in pen         <mark class="circle">
+//   ::text::  → wavy pencil underline  <mark class="wavy">
+//   %%text%%  → written in red ink      <span class="red">
+//   ~~text~~  → scribbled out (standard Markdown strikethrough, styled in globals.css)
+function markSyntax(name: string, open: string, className: string, close = open): TokenizerAndRendererExtension {
+  const esc = (t: string) => t.replace(/[.*+?^${}()|[\]\\!=:%]/g, "\\$&");
+  const re = new RegExp(`^${esc(open)}(?=\\S)([\\s\\S]*?\\S)${esc(close)}`);
   return {
     name,
     level: "inline",
     start(src) {
-      const i = src.indexOf(delim);
+      const i = src.indexOf(open);
       return i < 0 ? undefined : i;
     },
     tokenizer(src) {
@@ -36,21 +39,30 @@ function markSyntax(name: string, delim: string, className: string): TokenizerAn
       if (m) return { type: name, raw: m[0], text: m[1], tokens: this.lexer.inlineTokens(m[1]) };
     },
     renderer(token) {
-      return `<mark class="${className}">${this.parser.parseInline(token.tokens ?? [])}</mark>`;
+      const tag = className === "red" ? "span" : "mark";
+      return `<${tag} class="${className}">${this.parser.parseInline(token.tokens ?? [])}</${tag}>`;
     },
   };
 }
 
 const md = new Marked({ gfm: true });
-md.use({ extensions: [markSyntax("inkMark", "==", "ink"), markSyntax("penMark", "!!", "pen")] });
+md.use({
+  extensions: [
+    markSyntax("inkMark", "==", "ink"),
+    markSyntax("penMark", "!!", "pen"),
+    markSyntax("circleMark", "((", "circle", "))"),
+    markSyntax("wavyMark", "::", "wavy"),
+    markSyntax("redInk", "%%", "red"),
+  ],
+});
 
-// A quote that starts with [!NOTE] (or [!TIP]) becomes a note card held by a paper clip:
+// A quote that starts with [!NOTE] (or [!TIP]) becomes a small handwritten side note in pen:
 //   > [!NOTE]
 //   > Clear the cache when you change the prompt.
 function noteCards(html: string): string {
   return html.replace(
     /<blockquote>\s*<p>\[!(?:NOTE|TIP)\]\s*([\s\S]*?)<\/blockquote>/g,
-    `<aside class="note-card">${paperClipSvg}<p>$1</aside>`,
+    `<aside class="side-note"><p>$1</aside>`,
   );
 }
 

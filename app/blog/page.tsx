@@ -5,7 +5,7 @@ import Title from "@/components/Title";
 
 export const metadata: Metadata = {
   title: "Blog",
-  description: "Short write-ups from building web apps and AI data pipelines. Open a post and select any text to highlight it.",
+  description: "Notes on what I read, learn and get curious about, written by me. Open a post and select any text to highlight it.",
 };
 
 export default function Blog() {
@@ -15,7 +15,7 @@ export default function Blog() {
     <>
       <Title>Blog</Title>
       <p className="intro">
-        Short write-ups from building web apps and AI data pipelines. Open a post and select any text to highlight it.
+        Notes on what I read, learn and get curious about, written by me. Open a post and select any text to highlight it.
       </p>
       {posts.length === 0 && <p>No posts yet.</p>}
       {years.map((y) => (

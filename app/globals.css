@@ -119,6 +119,39 @@ mark.pen {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 6' preserveAspectRatio='none'%3E%3Cpath d='M1 4.2C20 1.6 41 5.4 61 3.1S89 2.4 99 4.4' fill='none' stroke='%23ff8f87' stroke-width='2.6' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
 }
 
+/* Author pen circle: ((text)) — a loose hand-drawn loop around a word or two */
+mark.circle {
+  color: inherit;
+  padding: 0.22em 0.55em;
+  margin: 0 -0.1em;
+  white-space: nowrap; /* a loop drawn around words never breaks across lines */
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M58 4C30 1 4 8 3 20s24 18 50 17 45-6 44-18S72 3 40 5' fill='none' stroke='%232a58c8' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:root[data-theme="blueprint"] mark.circle {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 40' preserveAspectRatio='none'%3E%3Cpath d='M58 4C30 1 4 8 3 20s24 18 50 17 45-6 44-18S72 3 40 5' fill='none' stroke='%238fb8ff' stroke-width='2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+/* Author pencil: ::text:: — a wavy underline in pen blue */
+mark.wavy {
+  color: inherit;
+  background: none;
+  text-decoration: underline wavy var(--pen);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  text-decoration-skip-ink: none;
+}
+/* ~~text~~ — scribbled out with the red pen, still readable */
+.prose del {
+  text-decoration: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6C25 3 50 7 75 4S95 5 99 3' fill='none' stroke='%23d1342f' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") no-repeat 0 58% / 100% 0.45em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:root[data-theme="blueprint"] .prose del {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 6C25 3 50 7 75 4S95 5 99 3' fill='none' stroke='%23ff8f87' stroke-width='2.2' stroke-linecap='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+}
+
 /* Draw the marker in as it scrolls into view (where the browser supports it) */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -136,19 +169,15 @@ mark.pen {
 .title { position: relative; }
 .title-clip { position: absolute; left: -12px; top: -18px; width: 16px; height: 42px; transform: rotate(-14deg); }
 
-/* In a post: > [!NOTE] becomes a small card clipped to the page */
-.note-card {
-  position: relative;
-  margin: calc(var(--u) * 1.25) 0;
-  padding: 16px 18px 14px 18px;
-  background: var(--paper);
-  border: 1px solid var(--grid-major);
-  border-left: 3px solid var(--pen);
-  border-radius: 4px;
-  box-shadow: 0 8px 16px -12px rgb(0 0 0 / 0.35);
+/* In a post: > [!NOTE] becomes a small handwritten side note in pen */
+.side-note {
+  margin: var(--u) 0 var(--u) 1.5em;
+  color: var(--pen);
+  transform: rotate(-1.2deg);
+  transform-origin: left center;
 }
-.note-card p { margin: 0; }
-.note-card .clip { position: absolute; top: -20px; right: 22px; width: 16px; height: 44px; transform: rotate(8deg); }
+.side-note p { margin: 0; }
+.side-note p::before { content: "✱ "; color: var(--red); }
 
 /* ── About ────────────────────────────────────────────────── */
 .sec { margin-top: calc(var(--u) * 2); }
@@ -184,6 +213,8 @@ mark.pen {
   caret-color: var(--pen);
 }
 .prose a, .prose mark.hl, .prose button { cursor: pointer; }
+/* %%text%% — written in red ink */
+.prose .red { color: var(--red); }
 .prose h2 { margin: calc(var(--u) * 2) 0 var(--u); }
 .prose h3 { margin: var(--u) 0 0; }
 .prose ul, .prose ol { margin: 0 0 var(--u); padding-left: 22px; }

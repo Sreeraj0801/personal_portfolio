@@ -29,6 +29,19 @@ Normal Markdown here: ## headings, lists, `code`, > quotes, links, images.
 Wrap the important bit in ==double equals== to give it a marker highlight.
 ```
 
+Pen marks you can use anywhere in a post, like marking up a printed page:
+
+| Write | You get |
+| --- | --- |
+| `==text==` | yellow highlighter |
+| `!!text!!` | red pen underline |
+| `::text::` | wavy blue pencil underline |
+| `((text))` | circled in blue pen |
+| `%%text%%` | written in red ink |
+| `~~text~~` | scribbled out in red (still readable) |
+| `**text**` | bold |
+| `> [!NOTE]` on a quote | a small handwritten side note in blue pen |
+
 That's it: the post appears in the Blog list, under "Latest posts" on About, in the sitemap, and gets Older/Newer links. No list to update by hand.
 
 Images go in `public/images/` and are used as `![alt text](/images/photo.jpg)`.
